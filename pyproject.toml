@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dutch-gov-mcp"
+version = "0.3.0"
+description = "Unofficial MCP server for Dutch government open data (data.overheid.nl, CBS, KVK)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+keywords = ["mcp", "open-data", "netherlands", "government", "ckan", "cbs", "kvk"]
+authors = [
+    {name = "Alireza"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "fastmcp>=2.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Alishark14/dutch-gov-mcp"
+Repository = "https://github.com/Alishark14/dutch-gov-mcp"
+Issues = "https://github.com/Alishark14/dutch-gov-mcp/issues"
+
+[project.scripts]
+dutch-gov-mcp = "dutch_gov_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dutch_gov_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+markers = [
+    "integration: live API integration tests",
+]
